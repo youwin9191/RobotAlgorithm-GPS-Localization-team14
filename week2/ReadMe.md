@@ -7,16 +7,17 @@ Arduino MEGA 2560과 GPS 모듈(`AT6668`)로부터 실시간 위도·경도·고
 ## 1. 폴더 및 파일 구조
 
 ```text
-.
+week2/
 ├── GPS_LLA/
 │   └── GPS_LLA.ino                 # Arduino MEGA 2560용 GPS 데이터 수신 및 시리얼 출력 스케치
 ├── GPS_KalmanFilter_HW/
 │   ├── main.m                      # 실시간 GPS 수신, 칼만 필터 계산 및 지도 시각화 메인 코드
 │   └── campus.geojson              # 지도 시각화를 위한 캠퍼스 GeoJSON 데이터
-├── 2021245090_오유덕_보고서.pdf      # 과제 결과 보고서
+├── 2021245090_오유덕_보고서.pdf      # 2주차 과제 결과 보고서
 ├── star.png                        # 별 모양 궤적 주행 결과 캡처 이미지
 ├── star_log.csv                    # 별 모양 궤적 주행 시 기록된 GPS 및 칼만 필터 로그 데이터
-└── 정지상태_녹화.mp4               # 정지 상태 실시간 필터링 동작 녹화 영상 (약 30초)
+├── 정지상태_녹화.mp4               # 정지 상태 실시간 필터링 동작 녹화 영상 (약 30초)
+└── README.md                       # 
 ```
 
 ---
@@ -41,20 +42,20 @@ Arduino MEGA 2560과 GPS 모듈(`AT6668`)로부터 실시간 위도·경도·고
 
 ### Step 1. 저장소 클론 및 프로젝트 폴더 이동
 ```bash
-git clone <저장소_URL>
-cd <클론된_저장소_폴더명>
+git clone [https://github.com/youwin9191/RobotAlgorithm-GPS-Localization-team14.git](https://github.com/youwin9191/RobotAlgorithm-GPS-Localization-team14.git)
 ```
 
 ### Step 2. 아두이노 스케치 업로드 (`GPS_LLA`)
-아두이노 보드를 PC에 USB로 연결한 뒤 아래 방법 중 하나로 `GPS_LLA.ino`를 업로드합니다. *(포트 번호 `COM4`는 연결된 PC 환경에 맞게 수정)*
+아두이노 보드를 PC에 USB로 연결한 뒤 아래 방법 중 하나로 `GPS_LLA.ino`를 업로드합니다. (포트 번호 `COM4`는 연결된 PC 환경에 맞게 수정)
 
-* **방법 A: 터미널(Arduino CLI)에서 바로 업로드**
+* 방법 A: 터미널(Arduino CLI)에서 바로 업로드
   ```bash
+  cd RobotAlgorithm-GPS-Localization-team14/week2
   arduino-cli compile --fqbn arduino:avr:mega GPS_LLA
   arduino-cli upload -p COM4 --fqbn arduino:avr:mega GPS_LLA
   ```
 
-* **방법 B: Arduino IDE에서 업로드**
+* 방법 B: Arduino IDE에서 업로드
   1. `GPS_LLA/GPS_LLA.ino` 파일을 엽니다.
   2. 상단 메뉴에서 보드(`Arduino Mega or Mega 2560`) 및 포트(`COMx`)를 선택한 뒤 업로드(`→`)를 실행합니다.
   3. 업로드 완료 후 시리얼 모니터는 반드시 닫아둡니다 (MATLAB 시리얼 통신 충돌 방지).
@@ -64,12 +65,12 @@ cd <클론된_저장소_폴더명>
 
 * 방법 A: 터미널(OS 셸)에서 바로 실행
   ```bash
-  cd GPS_KalmanFilter_HW && matlab -r "main"
+  cd RobotAlgorithm-GPS-Localization-team14/week2/GPS_KalmanFilter_HW && matlab -r "main"
   ```
 
 * 방법 B: MATLAB 명령 창(Command Window)에서 실행
   ```matlab
-  cd GPS_KalmanFilter_HW
+  cd RobotAlgorithm-GPS-Localization-team14/week2/GPS_KalmanFilter_HW
   main
   ```
 
